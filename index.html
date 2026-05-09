@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Wildfire AI</title>
+        <style> /*CSS*/
+
+        * {
+            font-family: 'Segoe UI', serif;
+        }
+        body {
+                background-image: url('https://modernfarmer.com/wp-content/uploads/2014/09/innercowhero.jpg'); 
+            
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+
+                font: 16px 'Times New Roman';
+                color: white;
+                margin: 0;
+                padding: 40px 20px;
+
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+        }
+
+        .container { /*Main container for content*/
+            background: rgba(0, 0, 0, 0.281);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            padding-top: 10px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 { /*Main title*/
+            font-size: 4rem;
+            margin-bottom: 0px;
+            line-height: 0.8;     /* tightens vertical spacing */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        h2 { /*Subtitle*/
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        iframe {  /*Map embed*/
+            display: block;
+            margin: 20px auto;
+            max-width: 100%;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        button { /*Button appearance*/
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: medium solid rgb(50, 50, 50);
+            background-color: rgba(0, 0, 0, 0.534);
+            color:white;
+            font-weight:bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        button:hover { /*Button appearance when hovering*/
+            background-color:rgba(0, 128, 43, 0.692);
+            transform: scale(1.05);
+        }
+        
+        .subheading { /*Subheading for map*/
+            font-size: 1.5rem;
+            margin-top: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+        .smallheading { /*Subheading for resources*/
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+        .shortline { /*Text with a small lineheight*/
+            font-size: 1rem;
+            margin-top: 0px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        input { /*Input box*/
+            padding: 12px;
+            border-radius: 20px;
+            border: medium solid rgb(50, 50, 50);
+            width: 60%;
+            margin-bottom: 10px;
+        }
+
+        /* holds the response box and farmer content side by side */
+        .chatArea {
+            display: flex;
+            align-items: stretch; /* makes equal height */
+            justify-content: center;
+            gap: 20px;
+
+            margin-top: 20px;
+        }
+        #responseBox { /*AI response box*/
+            text-align: left;
+            background: rgba(255, 255, 255, 0.952);
+            color: #333;
+
+            padding: 15px;
+            border-radius: 10px;
+
+            width: 65%;
+            height: 300px;
+
+            overflow-y: auto;
+
+            margin-top: 20px;
+            white-space: pre-wrap;
+
+            font: inherit;
+        }
+        /* farmer image together with farmer name inside a container to keep them aligned */
+        #farmerBox {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #farmerImage {
+            width: 190px;
+            height: 290px;
+            object-fit: cover;
+            padding: 15px;
+            padding-left: 20px;
+
+            background: none;
+            border: none;
+        }
+        #farmerName {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1.6rem;
+            color: #ffffff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .user { /*User input styling in response box*/
+            font-weight: bold;
+            color: #004bae;
+        }
+
+        .bot { /*Bot response styling in response box*/
+            color: #0091ff;
+        }
+
+        hr { /*Line division*/
+            border: 0;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+            margin: 30px 0;
+        }
+
+        /*List styling for resources*/
+        li a {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: lightgreen;
+            text-decoration: none;
+        }
+        li a:visited {
+            color: lightgreen;
+        }
+        li a:hover {
+            color: lightgreen;
+            text-decoration: underline;
+        }
+        ul {
+            text-align: center;
+            list-style-position: inside;
+            padding: 0;
+        }
+        
+        </style>
+    </head>
+    <body>
+        <div class="container">
+
+            <h1>FarmWatch</h1>
+
+            <h2>Providing farmers with protection against wildfires</h2>
+
+            <!--AI interaction-->
+            <div class="chat">
+                <p>Ask our chatbot how you can protect your farm from wildfires.</p>
+
+                <input id="promptInput" placeholder="Write your question here..."/>
+                <button id="askButton">Ask</button>
+
+                <div class="chatArea">  
+                    <div id="responseBox">Your conversation will appear here...</div>
+
+                    <div id="farmerBox">
+                        <img id="farmerImage" src="man_1.png" alt="Farmer Image">
+                        <div id="farmerName">Farmer Tom</div>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <h2 class="subheading">Live Wildfire Map</h2>
+            <!--Live map embed-->
+            <iframe
+            width="100%"
+            height="500"
+            src="https://arcg.is/0e9rWG0">
+            </iframe>
+
+            <!--Line division-->
+            <hr>
+
+            <!--The basic tips-->
+            <div class="tips">
+                <h3 class="smallheading">Basic Wildfire Preparation Tips</h3>
+                <p class="shortline">Here are some initial preparations you can make:</p>
+                <ul>
+                    <li>Maintain a 30-foot barrier free of flammable materials around fields and structures to prepare your home.</li>
+                    <li>Inform your fire department about access roads, water sources, fences, and preferred wildfire suppression tactics.</li>
+                    <li>Establish contingency plans for feeding livestock and create a plan to relocate livestock if a fire is imminent and time permits.</li>
+                    <li>Plan different routes out of your property, as wildfires can make your usual routes unsafe.</li>
+                </ul>
+            </div>
+
+            <!--Line division-->
+            <hr>
+
+            <!--Additional resources-->
+            <div class="resources">
+                <h3 class="smallheading">Additional Resources</h3>
+                <p class="shortline">Here are some links to helpful and diverse resources about wildfire preparedness:</p>
+                <ul>
+                    <li><a href="https://www.nifc.gov/" target="_blank">
+                        National Interagency Fire Center · (208) 387-5512
+                    </a></li>
+
+                    <li><a href="https://www.ready.gov/wildfires" target="_blank">
+                        Ready.gov - Wildfire Preparedness
+                    </a></li>
+
+                    <li><a href="https://espanol.nationwide.com/lc/resources/farm-and-agribusiness/articles/wildfires" target="_blank">
+                        Espanol Nationwide - Incendios forestales
+                    </a></li>
+
+                    <li><a href="https://gwis.jrc.ec.europa.eu/" target="_blank">
+                        EU Global Wildfire Information System
+                    </a></li>
+
+                    <li><a href="https://repositorio-dspace.agricultura.gov.br/bitstream/1/6130/1/Manual_prevenc%CC%A7a%CC%83o_ince%CC%82ndios_FEV19.pdf" target="_blank">
+                        Manual de Prevenção de Incêndios Florestais
+                    </a></li>
+
+                    <li><a href="https://svoefermerstvo.ru/svoemedia/articles/pozhary-na-ferme-prichiny-i-profilaktika" target="_blank">
+                        Пожары на ферме: причины и профилактика
+                    </a></li>
+
+                    <li><a href="https://www.cfs.sa.gov.au/plan-prepare/business-farms/farm-fire-safety-prevention/" target="_blank">
+                        South Australia Farm Fire Safety & Prevention
+                    </a></li>
+                </ul>
+            </div>
+        </div>
+            <script src="script.js"></script>
+    </body>
+    </html>
